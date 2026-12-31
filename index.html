@@ -1,11 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year 2027 | From Eliah Festus Wafula</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
       background: radial-gradient(circle at bottom, #0f172a 0%, #020617 100%);
       color: #fff;
@@ -18,12 +24,14 @@
       text-align: center;
       padding: 1.5rem 0;
     }
+
     canvas {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: auto;
     }
+
     .card {
       position: relative;
       z-index: 1;
@@ -37,31 +45,41 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
       animation: fadeIn 0.45s ease;
     }
-    .hidden { display: none; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .hidden {
+      display: none;
     }
 
-    .avatar-wrap {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 1rem;
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+       .avatar-wrap {
+      width: 170px;
+      height: 240px;
+      margin: 0 auto 1.1rem;
       padding: 4px;
-      border-radius: 50%;
+      border-radius: 18px;
       background: linear-gradient(135deg, #fde047, #f97316, #a855f7, #facc15);
-      box-shadow: 0 0 28px rgba(250, 204, 21, 0.45);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.4);
     }
     .avatar-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 50%;
+      object-fit: contain;
+      border-radius: 14px;
       display: block;
-      background: #1e293b;
+      background: #020617;
     }
+
     .tag {
       color: #facc15;
       font-size: 0.78rem;
@@ -69,15 +87,25 @@
       text-transform: uppercase;
       margin-bottom: 0.35rem;
     }
-    h1, h2 {
+
+    h1,
+    h2 {
       background: linear-gradient(90deg, #fde047, #f97316, #facc15);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.15;
     }
-    h1 { font-size: clamp(1.9rem, 5.5vw, 2.8rem); margin-bottom: 0.3rem; }
-    h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 1rem; }
+
+    h1 {
+      font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+      margin-bottom: 0.3rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      margin-bottom: 1rem;
+    }
 
     .name {
       font-size: clamp(1.05rem, 3.2vw, 1.25rem);
@@ -85,45 +113,53 @@
       color: #f8fafc;
       margin-bottom: 0.75rem;
     }
+
     .name span {
       color: #facc15;
       font-weight: 500;
     }
+
     p {
       color: #cbd5e1;
       line-height: 1.55;
       font-size: 0.95rem;
       margin-bottom: 1.25rem;
     }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 0.6rem;
       margin-bottom: 1.35rem;
     }
+
     .box {
       background: rgba(255, 255, 255, 0.06);
       padding: 0.65rem 0.4rem;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
+
     .num {
       font-size: 1.4rem;
       font-weight: 700;
       color: #facc15;
       display: block;
     }
+
     .label {
       font-size: 0.65rem;
       color: #94a3b8;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
+
     .name-form {
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
     }
+
     input[type="text"] {
       width: 100%;
       padding: 0.85rem 1.1rem;
@@ -136,11 +172,16 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input[type="text"]::placeholder { color: #94a3b8; }
+
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
     input[type="text"]:focus {
       border-color: #facc15;
       box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
     }
+
     .message-box {
       background: rgba(255, 255, 255, 0.05);
       border-left: 3px solid #facc15;
@@ -149,12 +190,20 @@
       text-align: left;
       margin-bottom: 1.5rem;
     }
-    .message-box p { margin-bottom: 0.85rem; }
-    .message-box p:last-child { margin-bottom: 0; }
+
+    .message-box p {
+      margin-bottom: 0.85rem;
+    }
+
+    .message-box p:last-child {
+      margin-bottom: 0;
+    }
+
     .highlight-visitor {
       color: #facc15;
       font-weight: 700;
     }
+
     .signature {
       color: #facc15;
       font-weight: 700;
@@ -162,12 +211,14 @@
       text-align: right;
       margin-top: 0.65rem;
     }
+
     .btn-row {
       display: flex;
       gap: 0.75rem;
       justify-content: center;
       flex-wrap: wrap;
     }
+
     button {
       background: linear-gradient(135deg, #facc15, #f59e0b);
       color: #0f172a;
@@ -179,35 +230,56 @@
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+
     button:hover {
       transform: scale(1.04);
       box-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
     }
+
     button.secondary {
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
-        /* Small phones (380px and below) */
+
+    /* Small phones (380px and below) */
     @media (max-width: 380px) {
-      body { padding: 0.75rem 0; }
+      body {
+        padding: 0.75rem 0;
+      }
+
       .card {
         width: 94%;
         padding: 1.5rem 1.1rem;
         border-radius: 18px;
       }
+
       .avatar-wrap {
         width: 96px;
         height: 96px;
         margin-bottom: 0.75rem;
       }
+
       .countdown {
         gap: 0.4rem;
       }
-      .box { padding: 0.5rem 0.25rem; }
-      .num { font-size: 1.2rem; }
-      .message-box { padding: 0.95rem; }
-      .btn-row { flex-direction: column; }
+
+      .box {
+        padding: 0.5rem 0.25rem;
+      }
+
+      .num {
+        font-size: 1.2rem;
+      }
+
+      .message-box {
+        padding: 0.95rem;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+
       button {
         width: 100%;
         padding: 0.8rem 1.2rem;
@@ -221,14 +293,15 @@
         max-width: 560px;
         padding: 2.6rem 2.4rem;
       }
+
       .avatar-wrap {
         width: 136px;
         height: 136px;
       }
     }
-
   </style>
 </head>
+
 <body>
   <canvas id="sky"></canvas>
 
@@ -263,8 +336,10 @@
 
     <div class="message-box">
       <p>Dear <span class="highlight-visitor" id="visitorNameDisplay">Friend</span>,</p>
-      <p>As we step into 2027, I pray that every goal you set turns into real progress, every challenge becomes wisdom, and every day brings you a reason to smile.</p>
-      <p>Thank you for being part of my journey—here is to fresh opportunities, big breakthroughs, and a truly blessed year ahead!</p>
+      <p>As we step into 2027, I pray that every goal you set turns into real progress, every challenge becomes wisdom,
+        and every day brings you a reason to smile.</p>
+      <p>Thank you for being part of my journey—here is to fresh opportunities, big breakthroughs, and a truly blessed
+        year ahead!</p>
       <div class="signature">— Warm wishes, Eliah Festus Wafula ✨</div>
     </div>
 
@@ -379,7 +454,7 @@
           Visitor_Name: visitorName,
           Opened_At: new Date().toLocaleString()
         })
-      }).catch(() => {});
+      }).catch(() => { });
     });
 
     document.getElementById("backBtn").addEventListener("click", () => {
@@ -390,4 +465,5 @@
     document.getElementById("moreFireworksBtn").addEventListener("click", celebrateBurst);
   </script>
 </body>
+
 </html>
